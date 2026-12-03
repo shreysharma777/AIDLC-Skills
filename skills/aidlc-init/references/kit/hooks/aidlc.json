@@ -1,0 +1,22 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "AIDLC: session start",
+      "description": "Shows the active GoalID, its steps, re-review flags, stale versions and ticket changes since the last sync.",
+      "trigger": "SessionStart",
+      "action": { "type": "command", "command": "python3 .kiro/aidlc/session_start.py" },
+      "timeout": 30
+    },
+    {
+      "name": "AIDLC: ticket done",
+      "description": "After a spec task finishes, marks its ticket Done in the GoalID's tracking sheet.",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "agent",
+        "prompt": "AIDLC: a spec task just finished. If it belongs to a spec under .kiro/specs/<GoalID>/ and its title starts with a ticket ID (US<nn>-T<n>), follow the 'Mark a ticket done' steps of the aidlc-tickets skill for that ticket. Check for the ~$tracking-sheet.csv lock file first; if it exists, don't write and say the next sync will retry. If the task has no ticket ID or isn't in an AIDLC spec, do nothing and say nothing."
+      },
+      "timeout": 120
+    }
+  ]
+}
